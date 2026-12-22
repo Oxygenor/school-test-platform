@@ -128,7 +128,7 @@ function formToTask(t: TaskForm): StoredTask {
   const filtered = t.choices.filter((c) => c.trim());
   const obj: any = filtered.length > 0 && t.hasChoices
     ? { text: t.text, choices: filtered, points: t.points, ...(t.correctChoice !== null ? { correctChoice: t.correctChoice } : {}) }
-    : t.points !== 1 ? { text: t.text, choices: [], points: t.points } : t.text;
+    : (t.points !== 1 || t.image_url) ? { text: t.text, choices: [], points: t.points } : t.text;
   if (t.image_url && typeof obj === 'object') obj.image_url = t.image_url;
   return obj;
 }
